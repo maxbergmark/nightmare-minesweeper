@@ -1,0 +1,13 @@
+[package]
+name = "nightmare_minesweeper"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+derive_more = { version = "2.1.1", features = ["from"] }
+iced = { git = "https://github.com/iced-rs/iced", branch = "master", features = [
+    "tokio",
+    "svg",
+] }
+itertools = "0.15.0"
+rand = "0.10.4"
