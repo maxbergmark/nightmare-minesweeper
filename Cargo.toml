@@ -10,6 +10,7 @@ iced = { git = "https://github.com/iced-rs/iced", branch = "master", features = 
     "svg",
     "fira-sans",
 ] }
+instant = { version = "0.1.13", features = ["web-sys"] }
 itertools = "0.15.0"
 rand = "0.10.4"
 

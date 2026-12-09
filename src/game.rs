@@ -1,7 +1,8 @@
+use iced::time::Instant;
 use rand::prelude::IteratorRandom;
 use std::{
     collections::{HashMap, HashSet},
-    time::{Duration, Instant},
+    time::Duration,
 };
 
 use itertools::Itertools;

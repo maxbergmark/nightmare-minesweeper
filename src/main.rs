@@ -1,5 +1,4 @@
-use std::time::{Duration, Instant};
-
+use iced::time::Instant;
 use iced::{
     Alignment, Border, Color, Length, Subscription, Task, Widget, color,
     widget::{
@@ -7,6 +6,7 @@ use iced::{
         space, svg, text,
     },
 };
+use std::time::Duration;
 
 use crate::{
     colors::{SLATE_800, SLATE_900, SLATE_950},
@@ -53,6 +53,9 @@ enum GameMessage {
     Tick,
     Exit,
 }
+
+const BOMB: &[u8] = include_bytes!("../assets/bomb_filled.svg");
+const FLAG: &[u8] = include_bytes!("../assets/flag_filled.svg");
 
 impl App {
     fn boot() -> Self {
@@ -322,11 +325,11 @@ impl Cell {
 
     fn inner(&self) -> impl Widget<GameMessage> {
         let border_width = if self.clicked { 1.0 } else { 0.0 };
+        let bomb = iced::widget::svg::Handle::from_memory(BOMB);
+        let flag = iced::widget::svg::Handle::from_memory(FLAG);
         if self.revealed {
             container(match self.state {
-                game::CellState::Mine => {
-                    center(svg("./assets/bomb_filled.svg").width(20).height(20)).boxed()
-                }
+                game::CellState::Mine => center(svg(bomb).width(20).height(20)).boxed(),
                 game::CellState::Neighbor(n) => {
                     center(text(n.to_string()).color(Self::text_color(n))).boxed()
                 }
@@ -343,7 +346,7 @@ impl Cell {
             })
             .boxed()
         } else if self.marked {
-            center(svg("./assets/flag_filled.svg").width(20).height(20)).boxed()
+            center(svg(flag).width(20).height(20)).boxed()
         } else {
             space().boxed()
         }
