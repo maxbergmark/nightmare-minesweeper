@@ -126,20 +126,27 @@ impl Game {
         self.cells.get_mut(&p).unwrap().state = CellState::Mine;
         for n in p.neighbors(self.rows, self.cols) {
             let neighbor = self.cells.get_mut(&n).unwrap();
-            match neighbor.state {
+            match &mut neighbor.state {
                 CellState::Mine => {}
-                CellState::Neighbor(n) => neighbor.state = CellState::Neighbor(n + 1),
+                CellState::Neighbor(n) => *n += 1,
                 CellState::Empty => neighbor.state = CellState::Neighbor(1),
             }
         }
     }
 
-    pub fn cells(&self) -> impl Iterator<Item = impl Iterator<Item = (Index, &Cell)>> {
+    pub fn rows(&self) -> impl Iterator<Item = impl Iterator<Item = (Index, &Cell)>> {
         (0..self.rows).map(|row| {
             (0..self.cols)
                 .map(move |col| Index { row, col })
                 .map(|p| (p, self.cells.get(&p).unwrap()))
         })
+    }
+
+    #[allow(unused)]
+    pub fn cells(&self) -> impl Iterator<Item = Index> {
+        (0..self.rows)
+            .cartesian_product(0..self.cols)
+            .map(Index::from)
     }
 
     pub fn clicked(&self) -> impl Iterator<Item = Index> {
@@ -228,7 +235,7 @@ impl Game {
         let mine_positions = (0..self.rows)
             .cartesian_product(0..self.cols)
             .map(Index::from)
-            .filter(|p| !clicks.contains(p))
+            .filter(|p| !clicks.contains(p) && !marks.contains(p))
             .sample(&mut rng, remaining_mines);
 
         self.cells = (0..self.rows)
@@ -255,5 +262,36 @@ impl Game {
         }
         self.last_event = Instant::now();
         self.next_shuffle = self.last_event + self.reshuffle_time();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_generate() {
+        for _ in 0..100 {
+            let rows = 20;
+            let cols = 20;
+            let mines = 40;
+            let click = Index::from((0, 0));
+            let mut game = Game::new(rows, cols, mines, Duration::from_secs(5));
+            if game.cells[&click].state != CellState::Mine {
+                game.click(click);
+            } else {
+                game.mark(click);
+            }
+            game.reshuffle();
+            for cell in game.cells() {
+                if let CellState::Neighbor(n) = game.cells[&cell].state {
+                    let mines = cell
+                        .neighbors(rows, cols)
+                        .filter(|p| game.cells[p].state == CellState::Mine)
+                        .count();
+                    assert_eq!(n, mines as u32);
+                }
+            }
+        }
     }
 }

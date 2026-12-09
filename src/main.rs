@@ -124,7 +124,7 @@ impl App {
     }
 
     fn menu_view(&self) -> impl Widget<MenuMessage> {
-        let easy = Duration::from_secs(15);
+        let easy = Duration::from_secs(1500);
         let mid = Duration::from_secs(10);
         let hard = Duration::from_secs(5);
         container(
@@ -272,7 +272,7 @@ impl Game {
 
     fn board_view(&self) -> impl Widget<GameMessage> {
         responsive(move |size| {
-            let rows = self.cells().map(|row| {
+            let rows = self.rows().map(|row| {
                 Row::from_iter(row.map(|(p, c)| c.view(p))).height(Length::FillPortion(1))
             });
             let min_size = size.height.min(size.width);
@@ -347,6 +347,8 @@ impl Cell {
             .boxed()
         } else if self.marked {
             center(svg(flag).width(20).height(20)).boxed()
+        } else if self.state == crate::game::CellState::Mine {
+            center(svg(bomb).width(20).height(20)).boxed()
         } else {
             space().boxed()
         }
