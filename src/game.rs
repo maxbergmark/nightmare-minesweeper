@@ -166,6 +166,9 @@ impl Game {
     pub fn click(&mut self, index: Index) -> Option<GameState> {
         // println!("clicking: {:?}", index);
         let cell = self.cells.get_mut(&index).unwrap();
+        if cell.revealed {
+            return None;
+        }
         cell.clicked = true;
         cell.revealed = true;
 
