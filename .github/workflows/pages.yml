@@ -46,17 +46,6 @@ jobs:
         with:
           path: dist
 
-      - name: Inspect build output
-        run: |
-          echo "=== dist contents ==="
-          find dist -maxdepth 2 -type f -printf '%p (%s bytes)\n'
-
-          echo "=== Generated HTML ==="
-          cat dist/index.html
-
-          echo "=== JS references ==="
-          grep -oE '(src|href)="[^"]+\.js[^"]*"' dist/index.html
-
   deploy:
     needs: build
     runs-on: ubuntu-latest
