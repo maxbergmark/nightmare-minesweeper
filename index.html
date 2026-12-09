@@ -4,19 +4,18 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SDF Demo</title>
+    <title>Nightmare Minesweeper</title>
     <style>
         canvas {
             outline: none;
         }
     </style>
 
-    <link data-trunk rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <base data-trunk-public-url />
 </head>
 
 <body style="height: 100%; margin: 0">
-    <link data-trunk rel="rust" href="Cargo.toml" data-bin="sdf_demo" data-wasm-opt="z" />
+    <link data-trunk rel="rust" href="Cargo.toml" data-bin="nightmare-minesweeper" data-wasm-opt="z" />
     <script>
         new MutationObserver((_, obs) => {
             const c = document.querySelector("canvas");
