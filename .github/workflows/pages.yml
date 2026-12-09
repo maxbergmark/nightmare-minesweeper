@@ -39,7 +39,7 @@ jobs:
 
       - name: Build with Trunk
         working-directory: .
-        run: trunk build --release --public-url "/sdf_demo/"
+        run: trunk build --release --public-url "/nightmare_minesweeper/"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
