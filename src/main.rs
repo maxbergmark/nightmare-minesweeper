@@ -1,3 +1,4 @@
+use iced::Font;
 use iced::time::Instant;
 use iced::{
     Alignment, Border, Color, Length, Subscription, Task, Widget, color,
@@ -56,6 +57,13 @@ enum GameMessage {
 
 const BOMB: &[u8] = include_bytes!("../assets/bomb_filled.svg");
 const FLAG: &[u8] = include_bytes!("../assets/flag_filled.svg");
+
+const FONT_BOLD: Font = Font {
+    family: iced::font::Family::Name("Fira Sans"),
+    weight: iced::font::Weight::Bold,
+    stretch: iced::font::Stretch::Normal,
+    style: iced::font::Style::Normal,
+};
 
 impl App {
     fn boot() -> Self {
@@ -124,47 +132,67 @@ impl App {
     }
 
     fn menu_view(&self) -> impl Widget<MenuMessage> {
-        let easy = Duration::from_secs(1500);
+        let easy = Duration::from_secs(15);
         let mid = Duration::from_secs(10);
         let hard = Duration::from_secs(5);
         container(
             column![
                 text("NIGHTMARE MINESWEEPER").size(20),
+                container(column![
+                    text("How to play").font(FONT_BOLD), 
+                    text("Plays like normal minesweeper, but with a twist. Whenever a cell is clicked, the entire board is regenerated. However, clicked cells remain clicked, and marked mines remain marked.\n\nLeft click to reveal a cell, right click to mark a mine. Incorrectly marking a cell as a mine instantly loses the game.")])
+                    .padding(10)
+                    .style(|_| container::Style {
+                        background: Some(SLATE_900.into()),
+                        border: Border {
+                            color: Color::WHITE,
+                            width: 1.0,
+                            radius: 10.into()
+                        },
+                        ..Default::default()
+                    }).width(400),
+                    container(
+                        column![
+                            text("Choose difficulty").font(FONT_BOLD),
                 row![
-                    space().width(100),
+                    space().width(60),
                     container(text("15s")).center_x(100),
                     container(text("10s")).center_x(100),
                     container(text("5s")).center_x(100),
-                    space().width(100),
                 ]
                 .spacing(20),
                 row![
-                    container(text("10x10")).align_right(100),
+                    container(text("10x10")).align_right(60),
                     Self::button("Novice", 10, 10, 10, easy),
                     Self::button("Apprentice", 10, 10, 10, mid),
                     Self::button("Intern", 10, 10, 10, hard),
-                    space().width(100),
                 ]
                 .align_y(Alignment::Center)
                 .spacing(20),
                 row![
-                    container(text("20x20")).align_right(100),
+                    container(text("20x20")).align_right(60),
                     Self::button("Normal", 20, 20, 60, easy),
                     Self::button("Medium", 20, 20, 60, mid),
                     Self::button("Hard", 20, 20, 60, hard),
-                    space().width(100),
                 ]
                 .align_y(Alignment::Center)
                 .spacing(20),
                 row![
-                    container(text("40x40")).align_right(100),
+                    container(text("40x40")).align_right(60),
                     Self::button("Dreadful", 40, 40, 200, easy),
                     Self::button("Expert", 40, 40, 200, mid),
                     Self::button("Nightmare", 40, 40, 200, hard),
-                    space().width(100),
                 ]
                 .align_y(Alignment::Center)
-                .spacing(20),
+                .spacing(20)].align_x(Alignment::Center).spacing(20)).style(|_| container::Style {
+                        background: Some(SLATE_900.into()),
+                        border: Border {
+                            color: Color::WHITE,
+                            width: 1.0,
+                            radius: 10.into()
+                        },
+                        ..Default::default()
+                    }).center_y(250).center_x(500),
             ]
             .align_x(Alignment::Center)
             .spacing(20),
@@ -347,8 +375,16 @@ impl Cell {
             .boxed()
         } else if self.marked {
             center(svg(flag).width(20).height(20)).boxed()
-        } else if self.state == crate::game::CellState::Mine {
-            center(svg(bomb).width(20).height(20)).boxed()
+        // } else if self.state == crate::game::CellState::Mine {
+        //     center(
+        //         svg(bomb)
+        //             .style(|_, _| svg::Style {
+        //                 color: Some(Color::from_rgb(0.8, 0.5, 0.5)),
+        //             })
+        //             .width(20)
+        //             .height(20),
+        //     )
+        //     .boxed()
         } else {
             space().boxed()
         }
@@ -371,7 +407,7 @@ impl Cell {
             5 => color!(0x800000),
             6 => color!(0x008080),
             7 => color!(0x000000),
-            8 => color!(0x808080),
+            8 => color!(0xa0a0a0),
             _ => color!(0xffffff),
         }
     }
