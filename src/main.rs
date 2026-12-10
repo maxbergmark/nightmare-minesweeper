@@ -126,6 +126,7 @@ impl App {
         })
         .center(Length::Fill)
         .style(|_| container::Style {
+            text_color: Some(Color::WHITE),
             background: Some(SLATE_950.into()),
             ..Default::default()
         })
