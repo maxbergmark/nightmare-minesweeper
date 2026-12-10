@@ -280,7 +280,8 @@ impl Game {
                             radius: 5.into()
                         },
                         ..Default::default()
-                    }),
+                    })
+                    .center_x(100),
                 container(text(format!("{marked} / {mines}")))
                     .padding(5)
                     .style(|_| container::Style {
@@ -291,7 +292,8 @@ impl Game {
                             radius: 5.into()
                         },
                         ..Default::default()
-                    }),
+                    })
+                    .center_x(100),
                 button("Exit").on_press(GameMessage::Exit)
             ]
             .spacing(20),
